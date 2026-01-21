@@ -1,0 +1,111 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Location globe & marker animations */
+.loc-overlay {
+  backdrop-filter: blur(6px) saturate(120%);
+  background: linear-gradient(rgba(0,0,0,0.64), rgba(0,0,0,0.64));
+}
+
+.loc-globe {
+  transform-origin: 50% 50%;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+  will-change: transform, opacity;
+}
+.loc-globe-wrapper {
+  display: inline-block;
+  width: min(70vmin, 720px);
+  height: min(70vmin, 720px);
+}
+
+.loc-entry {
+  animation: loc-entry 420ms cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes loc-entry {
+  from { transform: translateY(12px) scale(0.96); opacity: 0 }
+  to { transform: translateY(0) scale(1); opacity: 1 }
+}
+
+/* globe rings rotate */
+.globe-rings { transform-origin: 100px 100px; animation: globe-spin 24s linear infinite; }
+@keyframes globe-spin { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+
+/* marker pulse - stronger and layered */
+.loc-marker-ring {
+  stroke: #ffffff;
+  stroke-opacity: 0.24;
+  stroke-width: 2;
+  fill: none;
+  transform-origin: center;
+  animation: loc-ring 1400ms cubic-bezier(.22,1,.36,1) infinite;
+}
+.loc-marker-ring.delay {
+  animation-delay: 280ms;
+}
+.loc-marker-core {
+  fill: #111827;
+  stroke: #fff;
+  stroke-width: 2;
+  animation: loc-core-pulse 900ms ease-out infinite;
+}
+@keyframes loc-ring {
+  0% { transform: scale(0.6); opacity: 0.95 }
+  60% { transform: scale(1.8); opacity: 0.18 }
+  100% { transform: scale(2.6); opacity: 0 }
+}
+@keyframes loc-core-pulse {
+  0% { transform: scale(1) }
+  50% { transform: scale(1.14) }
+  100% { transform: scale(1) }
+}
+
+/* label and controls */
+.loc-label { font-weight: 800; font-size: 1.125rem; letter-spacing: 0.02em; }
+.loc-close { background-color: rgba(255,255,255,0.08); border-radius: 6px; padding: 0.5rem 0.9rem; color: white; }
+
+/* ensure pointer-events won't be blocked by inner visuals */
+.loc-globe-wrapper, .loc-globe, .loc-marker-core { pointer-events: none; }
+
+/* subtle overlay fade */
+.loc-backdrop-fade { animation: loc-backdrop 300ms ease both; }
+@keyframes loc-backdrop { from { opacity: 0 } to { opacity: 1 } }
